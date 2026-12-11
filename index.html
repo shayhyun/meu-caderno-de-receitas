@@ -5,8 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- CONFIGURAÇÕES DO APLICATIVO -->
   <meta name="theme-color" content="#604332">
   <meta name="description" content="Seu cantinho especial para guardar, organizar e avaliar receitas.">
+
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Meu Caderno">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <link rel="manifest" href="./manifest.json">
 
   <title>Meu Caderno de Receitas</title>
 
@@ -50,8 +58,6 @@
 
       </div>
 
-      <!-- LOGIN -->
-
       <form id="loginForm">
 
         <div class="form-group">
@@ -83,8 +89,6 @@
         </button>
 
       </form>
-
-      <!-- CADASTRO -->
 
       <form id="signupForm" hidden>
 
@@ -145,8 +149,6 @@
 
   <div id="appScreen" hidden>
 
-    <!-- CABEÇALHO -->
-
     <header class="header">
 
       <a href="#" class="logo">
@@ -163,8 +165,6 @@
       <div class="header-actions">
 
         <span id="userEmail" class="user-email"></span>
-
-        <!-- BOTÃO DE PERFIL INSERIDO PELO PROFILE.JS -->
 
         <button
           class="logout-button"
@@ -187,11 +187,7 @@
     </header>
 
 
-    <!-- CONTEÚDO PRINCIPAL -->
-
     <main>
-
-      <!-- DESTAQUE -->
 
       <section class="hero">
 
@@ -225,60 +221,42 @@
       </section>
 
 
-      <!-- ESTATÍSTICAS -->
-
       <section class="stats">
 
         <div class="stat-card">
-
           <span>📖</span>
-
           <div>
             <strong id="totalRecipes">0</strong>
             <small>Receitas</small>
           </div>
-
         </div>
 
         <div class="stat-card">
-
           <span>❤️</span>
-
           <div>
             <strong id="totalFavorites">0</strong>
             <small>Favoritas</small>
           </div>
-
         </div>
 
         <div class="stat-card">
-
           <span>⭐</span>
-
           <div>
             <strong id="averageRating">—</strong>
             <small>Média das notas</small>
           </div>
-
         </div>
 
       </section>
 
-
-      <!-- COLEÇÃO DE RECEITAS -->
 
       <section class="recipes-section" id="recipesSection">
 
         <div class="section-heading">
 
           <div>
-
-            <span class="eyebrow">
-              SUA COLEÇÃO
-            </span>
-
+            <span class="eyebrow">SUA COLEÇÃO</span>
             <h2>Meu livro de receitas</h2>
-
           </div>
 
           <input
@@ -289,8 +267,6 @@
 
         </div>
 
-
-        <!-- CATEGORIAS -->
 
         <div class="categories" id="categories">
 
@@ -325,20 +301,14 @@
         </div>
 
 
-        <!-- RECEITAS -->
-
         <div class="recipes-grid" id="recipesGrid">
 
           <div class="empty-state">
-
             <span>📔</span>
-
             <h3>Seu caderno está esperando!</h3>
-
             <p>
               Adicione sua primeira receita e comece sua coleção.
             </p>
-
           </div>
 
         </div>
@@ -347,8 +317,6 @@
 
     </main>
 
-
-    <!-- RODAPÉ -->
 
     <footer>
 
@@ -365,12 +333,27 @@
   </div>
 
 
-  <!-- =====================================
-       BIBLIOTECA DO SUPABASE
-  ====================================== -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./profile.js"></script>
-<script src="./script.js"></script>
+  <!-- BIBLIOTECA DO SUPABASE -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./profile.js"></script>
+  <script src="./script.js"></script>
+
+  <!-- REGISTRO DO SERVICE WORKER -->
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then((registration) => {
+            console.log("Aplicativo registrado!", registration.scope);
+          })
+          .catch((error) => {
+            console.error("Erro ao registrar aplicativo:", error);
+          });
+      });
+    }
+  </script>
 
 </body>
 </html>
