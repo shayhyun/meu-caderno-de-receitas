@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#604332">
+  <meta name="description" content="Seu cantinho especial para guardar, organizar e avaliar receitas.">
+
+  <title>Meu Caderno de Receitas</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =====================================
+       TELA DE LOGIN E CADASTRO
+  ====================================== -->
+
+  <section class="auth-screen" id="authScreen">
+
+    <div class="auth-card">
+
+      <div class="auth-logo">🍰</div>
+
+      <span class="eyebrow">UM CADERNO CHEIO DE SABOR</span>
+
+      <h1>Meu Caderno<br>de Receitas</h1>
+
+      <p class="auth-description">
+        Seu cantinho especial para guardar receitas feitas com carinho.
+      </p>
+
+      <div class="auth-tabs">
+
+        <button type="button" class="auth-tab active" id="loginTab">
+          Entrar
+        </button>
+
+        <button type="button" class="auth-tab" id="signupTab">
+          Criar conta
+        </button>
+
+      </div>
+
+      <!-- LOGIN -->
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="loginEmail">E-mail</label>
+
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Senha</label>
+
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Sua senha"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+
+        <button type="submit" class="save-recipe auth-submit">
+          Entrar no meu caderno ❤️
+        </button>
+
+      </form>
+
+      <!-- CADASTRO -->
+
+      <form id="signupForm" hidden>
+
+        <div class="form-group">
+          <label for="signupEmail">E-mail</label>
+
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="signupPassword">Criar senha</label>
+
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Mínimo de 6 caracteres"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="signupPasswordConfirm">Confirmar senha</label>
+
+          <input
+            type="password"
+            id="signupPasswordConfirm"
+            placeholder="Digite a senha novamente"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+        </div>
+
+        <button type="submit" class="save-recipe auth-submit">
+          Criar minha conta ❤️
+        </button>
+
+      </form>
+
+      <p id="authMessage" class="auth-message" role="status"></p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       APLICATIVO
+  ====================================== -->
+
+  <div id="appScreen" hidden>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+      <a href="#" class="logo">
+
+        <span class="logo-icon">🍰</span>
+
+        <span>
+          Meu Caderno
+          <small>de Receitas</small>
+        </span>
+
+      </a>
+
+      <div class="header-actions">
+
+        <span id="userEmail" class="user-email"></span>
+
+        <!-- BOTÃO DE PERFIL INSERIDO PELO PROFILE.JS -->
+
+        <button
+          class="logout-button"
+          id="logoutButton"
+          type="button"
+        >
+          Sair
+        </button>
+
+        <button
+          class="add-button"
+          id="addRecipeButton"
+          type="button"
+        >
+          + Nova receita
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main>
+
+      <!-- DESTAQUE -->
+
+      <section class="hero">
+
+        <div class="hero-content">
+
+          <span class="eyebrow">
+            UM CADERNO CHEIO DE SABOR
+          </span>
+
+          <h1>
+            Receitas feitas<br>com carinho.
+          </h1>
+
+          <p>
+            Um lugar especial para guardar suas receitas favoritas,
+            registrar suas experiências e colecionar sabores.
+          </p>
+
+          <button
+            class="hero-button"
+            id="exploreButton"
+            type="button"
+          >
+            Explorar receitas ↓
+          </button>
+
+        </div>
+
+        <div class="hero-decoration">🥧</div>
+
+      </section>
+
+
+      <!-- ESTATÍSTICAS -->
+
+      <section class="stats">
+
+        <div class="stat-card">
+
+          <span>📖</span>
+
+          <div>
+            <strong id="totalRecipes">0</strong>
+            <small>Receitas</small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span>❤️</span>
+
+          <div>
+            <strong id="totalFavorites">0</strong>
+            <small>Favoritas</small>
+          </div>
+
+        </div>
+
+        <div class="stat-card">
+
+          <span>⭐</span>
+
+          <div>
+            <strong id="averageRating">—</strong>
+            <small>Média das notas</small>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- COLEÇÃO DE RECEITAS -->
+
+      <section class="recipes-section" id="recipesSection">
+
+        <div class="section-heading">
+
+          <div>
+
+            <span class="eyebrow">
+              SUA COLEÇÃO
+            </span>
+
+            <h2>Meu livro de receitas</h2>
+
+          </div>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar receita..."
+          >
+
+        </div>
+
+
+        <!-- CATEGORIAS -->
+
+        <div class="categories" id="categories">
+
+          <button class="category active" data-category="Todas">
+            Todas
+          </button>
+
+          <button class="category" data-category="Bolos">
+            🍰 Bolos
+          </button>
+
+          <button class="category" data-category="Sobremesas">
+            🍮 Sobremesas
+          </button>
+
+          <button class="category" data-category="Massas">
+            🍝 Massas
+          </button>
+
+          <button class="category" data-category="Carnes">
+            🍗 Carnes
+          </button>
+
+          <button class="category" data-category="Saladas">
+            🥗 Saladas
+          </button>
+
+          <button class="category" data-category="Outros">
+            🍽️ Outros
+          </button>
+
+        </div>
+
+
+        <!-- RECEITAS -->
+
+        <div class="recipes-grid" id="recipesGrid">
+
+          <div class="empty-state">
+
+            <span>📔</span>
+
+            <h3>Seu caderno está esperando!</h3>
+
+            <p>
+              Adicione sua primeira receita e comece sua coleção.
+            </p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+      <p>
+        Feito com carinho e uma pitada de amor. ♡
+      </p>
+
+      <span>
+        Meu Caderno de Receitas
+      </span>
+
+    </footer>
+
+  </div>
+
+
+  <!-- =====================================
+       BIBLIOTECA DO SUPABASE
+  ====================================== -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./profile.js"></script>
+<script src="./script.js"></script>
+
+</body>
+</html>
